@@ -14,7 +14,6 @@ export const ui = {
   navWork: s('Projects', 'Projeler'),
   navSkills: s('Skills', 'Yetkinlikler'),
   navCerts: s('Certificates', 'Sertifikalar'),
-  navImpact: s('Impact', 'Etki'),
   navContact: s('Contact', 'İletişim'),
   menu: s('Menu', 'Menü'),
   closeMenu: s('Close menu', 'Menüyü kapat'),
@@ -36,8 +35,8 @@ export const ui = {
   // hero
   heroEyebrow: s('Computer Engineer · AI & Computer Vision', 'Bilgisayar Mühendisi · Yapay Zekâ & Görü'),
   heroIntro: s(
-    'I build systems that look, understand and act: a TÜBİTAK-backed face recognition attendance platform, real-time YOLO detection on a Jetson Nano for an unmanned ground vehicle, and the people side too — mentoring young technologists with T3 Foundation and the Ministry of Youth and Sports.',
-    'Bakan, anlayan ve harekete geçen sistemler geliştiriyorum: TÜBİTAK destekli yüz tanıma ile yoklama platformu, insansız kara aracı için Jetson Nano üzerinde gerçek zamanlı YOLO tespiti ve işin insan tarafı — T3 Vakfı ile Gençlik ve Spor Bakanlığı bünyesinde genç teknoloji meraklılarına mentörlük.',
+    'I build systems that turn what a camera sees into a decision — from the model to the device it runs on. My work sits in AI, computer vision and autonomous systems, and I mentor young technologists along the way.',
+    'Kameranın gördüğünü karara dönüştüren sistemler geliştiriyorum — modelden, çalıştığı cihaza kadar. Yapay zekâ, bilgisayarlı görü ve otonom sistemler üzerine çalışıyor, bu süreçte genç teknoloji meraklılarına mentörlük yapıyorum.',
   ),
   exploreWork: s('Explore my work', 'Projelerimi keşfet'),
   downloadCv: s('Download CV', 'CV’yi indir'),
@@ -128,13 +127,6 @@ export const ui = {
   viewCertificate: s('View certificate', 'Sertifikayı görüntüle'),
   imageLoadError: s('Preview could not be loaded. The original file is still available below.', 'Önizleme yüklenemedi. Orijinal dosya aşağıda hâlâ erişilebilir.'),
 
-  // impact
-  impactEyebrow: s('Leadership & social impact', 'Liderlik & sosyal etki'),
-  impactSub: s(
-    'Mentoring, leading competition teams and sharing research — the part of the work that multiplies.',
-    'Mentörlük, yarışma takımlarına liderlik ve araştırmayı paylaşmak — işin çoğaltan tarafı.',
-  ),
-
   // contact
   contactEyebrow: s('Contact', 'İletişim'),
   contactSub: s(
@@ -154,14 +146,27 @@ export const ui = {
   topicProject: s('A project', 'Bir proje'),
   topicMentor: s('Mentorship / talk', 'Mentörlük / konuşma'),
   topicOther: s('Something else', 'Başka bir konu'),
-  formSend: s('Compose email', 'E-postayı oluştur'),
+  formSend: s('Send message', 'Mesajı gönder'),
+  formSending: s('Sending…', 'Gönderiliyor…'),
+  formCompose: s('Compose email', 'E-postayı oluştur'),
+  formSent: s('Thanks — your message is on its way. I’ll reply by email.', 'Teşekkürler — mesajın ulaştı. E-posta ile dönüş yapacağım.'),
   formNote: s(
-    'This site has no server: the button opens your own email app with the message filled in, addressed to me.',
-    'Bu sitenin sunucusu yok: buton, mesajınız doldurulmuş ve bana adreslenmiş şekilde kendi e-posta uygulamanızı açar.',
+    'A quick human check (Cloudflare Turnstile) keeps spam out. You can send one message every 10 minutes.',
+    'Kısa bir insan doğrulaması (Cloudflare Turnstile) spam’i engeller. 10 dakikada bir mesaj gönderebilirsin.',
   ),
-  formRequired: s('Please fill in your name and a message.', 'Lütfen adınızı ve bir mesaj yazın.'),
+  formNoteMailto: s(
+    'The button opens your own email app with the message filled in, addressed to me.',
+    'Buton, mesajın doldurulmuş ve bana adreslenmiş şekilde kendi e-posta uygulamanı açar.',
+  ),
+  formRequired: s('Please fill in your name, email and a message.', 'Lütfen adını, e-posta adresini ve mesajını yaz.'),
   formEmailInvalid: s('That email address doesn’t look right.', 'Bu e-posta adresi geçerli görünmüyor.'),
-  formOpened: s('Your email app should open now. If nothing happened, write to me directly at', 'E-posta uygulamanız şimdi açılmalı. Bir şey olmadıysa doğrudan şu adrese yazın:'),
+  formCaptcha: s('Please complete the verification first.', 'Lütfen önce doğrulamayı tamamla.'),
+  formCaptchaFailed: s('Verification failed — please try again.', 'Doğrulama başarısız oldu — lütfen tekrar dene.'),
+  formCaptchaLoad: s('The verification couldn’t load. Refresh the page, or email me directly.', 'Doğrulama yüklenemedi. Sayfayı yenile ya da bana doğrudan e-posta gönder.'),
+  formCooldown: s('You just sent a message — please wait a few minutes before sending another.', 'Az önce bir mesaj gönderdin — yenisi için lütfen birkaç dakika bekle.'),
+  formRateLimited: s('Too many messages from this connection. Please try again in an hour.', 'Bu bağlantıdan çok fazla mesaj gönderildi. Lütfen bir saat sonra tekrar dene.'),
+  formServerError: s('The message couldn’t be sent. Please email me directly at the address on the left.', 'Mesaj gönderilemedi. Lütfen soldaki adrese doğrudan e-posta gönder.'),
+  formOpened: s('Your email app should open now. If nothing happened, write to me directly at', 'E-posta uygulaman şimdi açılmalı. Bir şey olmadıysa doğrudan şu adrese yaz:'),
   footerLine: s(
     'When every pixel is understood, a clear decision can appear.',
     'Her piksel anlaşıldığında, net bir karar ortaya çıkabilir.',

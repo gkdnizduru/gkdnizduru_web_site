@@ -23,7 +23,6 @@ All text lives in `src/data` and `src/i18n`, separate from the UI. Every visible
 | Projects / case studies | `src/data/projects.ts` (`links: []` until a public repo or demo exists) |
 | Skills and the evidence each one links to | `src/data/skills.ts` (`p:` project, `e:` experience, `c:` certificate ids) |
 | Certificates and education | `src/data/certificates.ts` |
-| Leadership & impact tabs | `src/data/impact.ts` |
 | Interface strings (buttons, headings) | `src/i18n/ui.ts` |
 | Tag / skill-name translations | `src/i18n/glossary.ts` |
 
@@ -49,7 +48,7 @@ The site is static and has no server. The form validates input and then opens th
 ```
 src/
   components/   Nav, Modal, ProjectModal, CertModal, Pipeline, Loader, Cursor, primitives
-  sections/     Hero, Pillars, About, Journey, Projects, Skills, Certificates, Impact, Contact
+  sections/     Hero, Pillars, About, Journey, Projects, Skills, Certificates, Contact
   visuals/      VisionField (canvas isometric scene), ProjectVisuals (per-project illustrations)
   data/         all content
   i18n/         language context, UI strings, glossary

@@ -11,7 +11,6 @@ import { About } from './sections/About'
 import { Certificates } from './sections/Certificates'
 import { Contact } from './sections/Contact'
 import { Hero } from './sections/Hero'
-import { Impact } from './sections/Impact'
 import { Journey } from './sections/Journey'
 import { Pillars } from './sections/Pillars'
 import { Projects } from './sections/Projects'
@@ -34,7 +33,6 @@ export default function App() {
               <Projects />
               <Skills />
               <Certificates />
-              <Impact />
               <Contact />
             </main>
             <ProjectModal />

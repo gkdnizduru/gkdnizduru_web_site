@@ -1,21 +1,39 @@
-import { Check as CheckIcon, Copy, Download, Mail, MapPin, Send } from 'lucide-react'
+import { Check as CheckIcon, Copy, Download, Loader2, Mail, MapPin, Send } from 'lucide-react'
 import { Github, Linkedin, Medium } from '../components/BrandIcons'
 import { useState, type FormEvent } from 'react'
 import { profile } from '../data/profile'
 import { useLang, type L } from '../i18n/LanguageContext'
 import { Reveal, Ring } from '../components/primitives'
+import { Turnstile } from '../components/Turnstile'
 
 const YEAR = new Date().getFullYear()
+
+/** Public Turnstile site key. Without it the form falls back to opening the visitor's email app. */
+const SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined) ?? ''
+const COOLDOWN_MS = 10 * 60 * 1000
+const LAST_SENT = 'gd-contact-last'
+
+function cooldownLeft() {
+  try {
+    const last = Number(localStorage.getItem(LAST_SENT) ?? 0)
+    return Math.max(0, last + COOLDOWN_MS - Date.now())
+  } catch {
+    return 0
+  }
+}
 
 type Topic = 'role' | 'project' | 'mentor' | 'other'
 const topicKeys = { role: 'topicRole', project: 'topicProject', mentor: 'topicMentor', other: 'topicOther' } as const
 
 export function Contact() {
-  const { t, u } = useLang()
+  const { t, u, lang } = useLang()
   const [copy, setCopy] = useState<'idle' | 'ok' | 'fail'>('idle')
-  const [form, setForm] = useState({ name: '', email: '', topic: 'role' as Topic, message: '' })
+  const [form, setForm] = useState({ name: '', email: '', topic: 'role' as Topic, message: '', website: '' })
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
+  const [token, setToken] = useState('')
+  const [resetKey, setResetKey] = useState(0)
 
   const copyEmail = async () => {
     try {
@@ -27,16 +45,60 @@ export function Contact() {
     setTimeout(() => setCopy('idle'), 2400)
   }
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    setSent(false)
-    if (!form.name.trim() || !form.message.trim()) return setError(u('formRequired'))
-    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return setError(u('formEmailInvalid'))
-    setError('')
+  const openMailApp = () => {
     const subject = `${u(topicKeys[form.topic])} — ${form.name.trim()}`
     const body = `${form.message.trim()}\n\n— ${form.name.trim()}${form.email ? `\n${form.email.trim()}` : ''}`
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSent(true)
+  }
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setSent(false)
+    if (status === 'sending') return
+    if (!form.name.trim() || !form.message.trim() || (SITE_KEY && !form.email.trim())) return setError(u('formRequired'))
+    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return setError(u('formEmailInvalid'))
+    if (!SITE_KEY) {
+      setError('')
+      return openMailApp()
+    }
+    if (cooldownLeft() > 0) return setError(u('formCooldown'))
+    if (!token) return setError(u('formCaptcha'))
+    setError('')
+    setStatus('sending')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...form, token }),
+      })
+      const data = (await res.json().catch(() => ({}))) as { error?: string }
+      if (res.ok) {
+        try {
+          localStorage.setItem(LAST_SENT, String(Date.now()))
+        } catch {
+          /* storage unavailable */
+        }
+        setForm({ name: '', email: '', topic: form.topic, message: '', website: '' })
+        setStatus('done')
+      } else {
+        setStatus('idle')
+        setError(
+          data.error === 'rate_limited'
+            ? u('formRateLimited')
+            : data.error === 'captcha'
+              ? u('formCaptchaFailed')
+              : data.error === 'invalid'
+                ? u('formRequired')
+                : u('formServerError'),
+        )
+      }
+    } catch {
+      setStatus('idle')
+      setError(u('formServerError'))
+    } finally {
+      setResetKey((k) => k + 1)
+    }
   }
 
   const field =
@@ -128,11 +190,14 @@ export function Contact() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1.5 block text-[13px] text-white/70">{u('formName')} *</span>
-                  <input className={field} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" required />
+                  <input className={field} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" required maxLength={100} />
                 </label>
                 <label className="block">
-                  <span className="mb-1.5 block text-[13px] text-white/70">{u('formEmail')}</span>
-                  <input className={field} type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" />
+                  <span className="mb-1.5 block text-[13px] text-white/70">
+                    {u('formEmail')}
+                    {SITE_KEY && ' *'}
+                  </span>
+                  <input className={field} type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" required={!!SITE_KEY} maxLength={200} />
                 </label>
               </div>
               <fieldset className="mt-4">
@@ -153,11 +218,28 @@ export function Contact() {
               </fieldset>
               <label className="mt-4 block">
                 <span className="mb-1.5 block text-[13px] text-white/70">{u('formMessage')} *</span>
-                <textarea className={`${field} min-h-[150px] resize-y`} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
+                <textarea className={`${field} min-h-[150px] resize-y`} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required maxLength={4000} />
               </label>
+              {/* honeypot — hidden from people, tempting for bots */}
+              <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+                <label>
+                  Website
+                  <input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
+                </label>
+              </div>
+              {SITE_KEY && (
+                <div className="mt-4">
+                  <Turnstile key={lang} siteKey={SITE_KEY} lang={lang} resetKey={resetKey} onToken={setToken} onError={() => setError(u('formCaptchaLoad'))} />
+                </div>
+              )}
               {error && (
                 <p role="alert" className="mt-3 text-[14px] text-[#ff9a8a]">
                   {error}
+                </p>
+              )}
+              {status === 'done' && (
+                <p role="status" className="mt-3 text-[14px] text-[#8ef0b8]">
+                  {u('formSent')}
                 </p>
               )}
               {sent && (
@@ -166,9 +248,14 @@ export function Contact() {
                 </p>
               )}
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-sm text-[12.5px] leading-snug text-white/45">{u('formNote')}</p>
-                <button type="submit" className="grad-cta inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[14px] px-6 text-[15px] font-medium text-white transition hover:brightness-110">
-                  <Send size={16} /> {u('formSend')}
+                <p className="max-w-sm text-[12.5px] leading-snug text-white/45">{u(SITE_KEY ? 'formNote' : 'formNoteMailto')}</p>
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="grad-cta inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[14px] px-6 text-[15px] font-medium text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
+                >
+                  {status === 'sending' ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
+                  {u(status === 'sending' ? 'formSending' : SITE_KEY ? 'formSend' : 'formCompose')}
                 </button>
               </div>
             </form>

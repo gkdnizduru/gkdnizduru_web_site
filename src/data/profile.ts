@@ -76,7 +76,6 @@ export const about = {
     { k: { en: 'Degree', tr: 'Derece' }, v: { en: 'B.Sc. Computer Engineering, Hitit University', tr: 'Bilgisayar Mühendisliği lisans, Hitit Üniversitesi' } },
     { k: { en: 'Now studying', tr: 'Şu an' }, v: { en: 'Data Visualization & Information Design, Anadolu University', tr: 'Veri Görselleştirme ve Bilgi Tasarımı, Anadolu Üniversitesi' } },
     { k: { en: 'Direction', tr: 'Yön' }, v: { en: 'Computer vision, ML and autonomous systems', tr: 'Bilgisayarlı görü, makine öğrenmesi ve otonom sistemler' } },
-    { k: { en: 'Beyond code', tr: 'Kodun ötesi' }, v: { en: 'Instructor & mentor at T3 Foundation and GSB Vision Camp', tr: 'T3 Vakfı ve GSB Vizyon Kampı’nda eğitmen & mentör' } },
   ] as { k: L; v: L }[],
   approach: [
     {

@@ -12,7 +12,6 @@ const NAV: { id: string; key: UIKey }[] = [
   { id: 'work', key: 'navWork' },
   { id: 'skills', key: 'navSkills' },
   { id: 'certificates', key: 'navCerts' },
-  { id: 'impact', key: 'navImpact' },
 ]
 
 function useActiveSection(ids: string[]) {
