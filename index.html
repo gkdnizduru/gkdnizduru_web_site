@@ -9,15 +9,35 @@
       content="Gökdeniz Duru is a computer engineer working on AI, computer vision and autonomous systems: a TÜBİTAK 2209-A face recognition attendance system, real-time YOLO detection on Jetson Nano for TEKNOFEST, and mentoring with T3 Foundation."
     />
     <meta name="author" content="Gökdeniz Duru" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://gkdnizduru-web-site.vercel.app/" />
     <meta name="theme-color" content="#0F0C1A" />
+
+    <!-- Open Graph / social previews -->
     <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Gökdeniz Duru" />
+    <meta property="og:url" content="https://gkdnizduru-web-site.vercel.app/" />
     <meta property="og:title" content="Gökdeniz Duru — Computer Engineer · AI & Computer Vision" />
     <meta
       property="og:description"
-      content="Turning what cameras see into systems that decide. Projects, experience, certificates and contact."
+      content="Gökdeniz Duru — computer engineer working on AI, computer vision and autonomous systems. Projects, experience, certificates and contact."
     />
-    <meta property="og:image" content="/img/portrait.webp" />
+    <meta property="og:image" content="https://gkdnizduru-web-site.vercel.app/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gökdeniz Duru — Computer Engineer" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="profile:first_name" content="Gökdeniz" />
+    <meta property="profile:last_name" content="Duru" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gökdeniz Duru — Computer Engineer · AI & Computer Vision" />
+    <meta name="twitter:description" content="Computer engineer working on AI, computer vision and autonomous systems." />
+    <meta name="twitter:image" content="https://gkdnizduru-web-site.vercel.app/img/og-image.jpg" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/img/portrait.webp" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -35,22 +55,71 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Gökdeniz Duru",
-        "jobTitle": "Computer Engineer",
-        "email": "mailto:gokdenizduruu@gmail.com",
-        "address": { "@type": "PostalAddress", "addressLocality": "Ordu", "addressCountry": "TR" },
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Hitit University" },
-        "knowsAbout": ["Artificial Intelligence", "Machine Learning", "Computer Vision", "YOLO", "Face Recognition", "Autonomous Systems"],
-        "sameAs": ["https://linkedin.com/in/gokdenizduru", "https://github.com/gkdnizduru", "https://medium.com/@gokdenizduruu"]
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://gkdnizduru-web-site.vercel.app/#website",
+            "url": "https://gkdnizduru-web-site.vercel.app/",
+            "name": "Gökdeniz Duru",
+            "alternateName": ["Gokdeniz Duru", "Gökdeniz Duru Portfolio"],
+            "inLanguage": ["en", "tr"],
+            "about": { "@id": "https://gkdnizduru-web-site.vercel.app/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://gkdnizduru-web-site.vercel.app/#profile",
+            "url": "https://gkdnizduru-web-site.vercel.app/",
+            "name": "Gökdeniz Duru — Computer Engineer · AI & Computer Vision",
+            "isPartOf": { "@id": "https://gkdnizduru-web-site.vercel.app/#website" },
+            "mainEntity": { "@id": "https://gkdnizduru-web-site.vercel.app/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://gkdnizduru-web-site.vercel.app/#person",
+            "name": "Gökdeniz Duru",
+            "alternateName": "Gokdeniz Duru",
+            "givenName": "Gökdeniz",
+            "familyName": "Duru",
+            "url": "https://gkdnizduru-web-site.vercel.app/",
+            "image": "https://gkdnizduru-web-site.vercel.app/img/portrait.webp",
+            "jobTitle": "Computer Engineer",
+            "email": "mailto:gokdenizduruu@gmail.com",
+            "address": { "@type": "PostalAddress", "addressLocality": "Ordu", "addressCountry": "TR" },
+            "alumniOf": [
+              { "@type": "CollegeOrUniversity", "name": "Hitit University" }
+            ],
+            "knowsLanguage": ["tr", "en"],
+            "knowsAbout": ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Computer Vision", "YOLO", "Face Recognition", "Autonomous Systems", "Python"],
+            "sameAs": ["https://www.linkedin.com/in/gokdenizduru", "https://github.com/gkdnizduru", "https://medium.com/@gokdenizduruu"]
+          }
+        ]
       }
     </script>
   </head>
   <body>
+    <div id="root">
+      <!-- Static fallback for crawlers and no-JS visitors; React replaces it on load. -->
+      <main style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">
+        <h1>Gökdeniz Duru</h1>
+        <p>Computer Engineer · AI & Computer Vision / Bilgisayar Mühendisi · Yapay Zekâ & Bilgisayarlı Görü</p>
+        <p>
+          Gökdeniz Duru is a computer engineer (Hitit University) working on AI, computer vision and autonomous systems: a TÜBİTAK 2209-A
+          face recognition attendance system, real-time YOLO detection on Jetson Nano for TEKNOFEST, and mentoring with T3 Foundation.
+        </p>
+        <p>
+          Gökdeniz Duru; yapay zekâ, bilgisayarlı görü ve otonom sistemler üzerine çalışan bir bilgisayar mühendisidir (Hitit Üniversitesi).
+        </p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/gokdenizduru">LinkedIn — Gökdeniz Duru</a></li>
+          <li><a href="https://github.com/gkdnizduru">GitHub — gkdnizduru</a></li>
+          <li><a href="https://medium.com/@gokdenizduruu">Medium — @gokdenizduruu</a></li>
+          <li><a href="/cv/Gokdeniz_Duru_CV.pdf">CV (PDF)</a></li>
+        </ul>
+      </main>
+    </div>
     <noscript>
       <p style="padding:24px;font-family:sans-serif">Gökdeniz Duru — Computer Engineer (AI & Computer Vision). Contact: gokdenizduruu@gmail.com · linkedin.com/in/gokdenizduru · github.com/gkdnizduru · medium.com/@gokdenizduruu</p>
     </noscript>
-    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

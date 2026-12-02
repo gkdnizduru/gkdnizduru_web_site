@@ -34,7 +34,7 @@ function Lens() {
         ))}
       </svg>
       <div className="absolute inset-[23%] overflow-hidden rounded-full border-4 border-bg shadow-[0_20px_60px_-10px_rgba(80,40,200,.55)]">
-        <img src={profile.portrait} alt="" className="h-full w-full scale-[1.2] object-cover object-[50%_46%]" loading="lazy" decoding="async" />
+        <img src={profile.portrait} alt="Gökdeniz Duru" className="h-full w-full scale-[1.2] object-cover object-[50%_46%]" loading="lazy" decoding="async" />
       </div>
       <motion.div
         className="absolute left-[35%] top-[33%] h-[28%] w-[30%] border-2 border-[#E64FC4]"
@@ -74,7 +74,6 @@ export function About() {
 
           <Reveal className="order-1 lg:order-2">
             <Lens />
-            <p className="sr-only">{u('portraitAlt')}</p>
           </Reveal>
 
           <div className="order-3">
