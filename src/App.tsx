@@ -12,7 +12,6 @@ import { Certificates } from './sections/Certificates'
 import { Contact } from './sections/Contact'
 import { Hero } from './sections/Hero'
 import { Journey } from './sections/Journey'
-import { Pillars } from './sections/Pillars'
 import { Projects } from './sections/Projects'
 import { Skills } from './sections/Skills'
 
@@ -27,7 +26,6 @@ export default function App() {
             <Nav />
             <main id="main">
               <Hero />
-              <Pillars />
               <About />
               <Journey />
               <Projects />

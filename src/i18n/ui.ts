@@ -45,13 +45,6 @@ export const ui = {
   pauseAnim: s('Pause animation', 'Animasyonu durdur'),
   playAnim: s('Play animation', 'Animasyonu başlat'),
 
-  // pillars
-  pillarsEyebrow: s('What I do', 'Ne yapıyorum'),
-  pillarsSub: s(
-    'Four threads run through everything I work on — and they are strongest when they meet.',
-    'Üzerinde çalıştığım her şeyde dört iplik var — ve en güçlü oldukları yer birleştikleri nokta.',
-  ),
-
   // about
   aboutEyebrow: s('About me', 'Hakkımda'),
   aboutBackground: s('Background', 'Arka plan'),

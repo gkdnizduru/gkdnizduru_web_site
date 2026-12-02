@@ -16,47 +16,6 @@ export const profile = {
   ],
 }
 
-export type Pillar = { id: string; tag: L; title: L; points: L[] }
-
-export const pillars: Pillar[] = [
-  {
-    id: 'perceive',
-    tag: { en: 'Perceive', tr: 'Algıla' },
-    title: { en: 'Make cameras understand what they see.', tr: 'Kameraların gördüğünü anlamasını sağla.' },
-    points: [
-      { en: 'Face detection & recognition', tr: 'Yüz tespiti & tanıma' },
-      { en: 'Real-time YOLO on edge devices', tr: 'Uç cihazda gerçek zamanlı YOLO' },
-    ],
-  },
-  {
-    id: 'learn',
-    tag: { en: 'Learn', tr: 'Öğren' },
-    title: { en: 'Turn raw data into models that predict.', tr: 'Ham veriyi tahmin eden modellere dönüştür.' },
-    points: [
-      { en: 'Preprocessing & analysis in Python', tr: 'Python ile ön işleme & analiz' },
-      { en: 'Evaluation with multiple metrics', tr: 'Farklı metriklerle değerlendirme' },
-    ],
-  },
-  {
-    id: 'build',
-    tag: { en: 'Build', tr: 'İnşa et' },
-    title: { en: 'Ship the whole system, not just the model.', tr: 'Sadece modeli değil, tüm sistemi teslim et.' },
-    points: [
-      { en: 'Flask, Laravel & PostgreSQL backends', tr: 'Flask, Laravel & PostgreSQL backend' },
-      { en: 'Flutter, React & PyQt5 interfaces', tr: 'Flutter, React & PyQt5 arayüzleri' },
-    ],
-  },
-  {
-    id: 'lead',
-    tag: { en: 'Lead', tr: 'Yönet' },
-    title: { en: 'Bring people along — and help them grow.', tr: 'İnsanları yanına al — ve büyümelerine yardım et.' },
-    points: [
-      { en: 'TEKNOFEST team captain', tr: 'TEKNOFEST takım kaptanı' },
-      { en: 'Mentor at T3 Foundation & GSB', tr: 'T3 Vakfı & GSB’de mentör' },
-    ],
-  },
-]
-
 export const about = {
   lead: {
     en: 'I graduated in Computer Engineering from Hitit University and spend my time where AI meets the physical world — cameras, vehicles, classrooms.',

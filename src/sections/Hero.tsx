@@ -77,7 +77,7 @@ export function Hero() {
       </motion.div>
 
       <a
-        href="#pillars"
+        href="#about"
         className="mono absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-soft md:flex"
       >
         {u('scrollHint')}
