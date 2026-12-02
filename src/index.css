@@ -1,0 +1,209 @@
+@import 'tailwindcss';
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Dark is the signature theme (violet-black, spotlight glow).
+   Light keeps the same structure on soft lavender paper.
+------------------------------------------------------------------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f0c1a;
+  --bg-2: #130f20;
+  --surface: #1a1528;
+  --surface-2: #221b35;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --ink: #f5f3ff;
+  --mute: #a9a3c2;
+  --soft: #736c8f;
+  --panel: #17122a;
+  --panel-ink: #f5f3ff;
+  --panel-mute: #a9a3c2;
+  --beam-a: rgba(155, 92, 255, 0.55);
+  --beam-b: rgba(255, 122, 170, 0.45);
+  --glow: rgba(123, 61, 255, 0.35);
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f6fb;
+  --bg-2: #efedf7;
+  --surface: #ffffff;
+  --surface-2: #f3f1fa;
+  --line: rgba(26, 11, 84, 0.09);
+  --line-2: rgba(26, 11, 84, 0.16);
+  --ink: #1a0b54;
+  --mute: #5b5682;
+  --soft: #8d88ad;
+  --panel: #1b1530;
+  --panel-ink: #f5f3ff;
+  --panel-mute: #b3add0;
+  --beam-a: rgba(155, 92, 255, 0.28);
+  --beam-b: rgba(255, 140, 180, 0.26);
+  --glow: rgba(123, 61, 255, 0.18);
+  --shadow: 0 30px 70px -35px rgba(40, 20, 110, 0.35);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-soft: var(--soft);
+  --color-panel: var(--panel);
+  --color-panel-ink: var(--panel-ink);
+  --color-panel-mute: var(--panel-mute);
+  --color-navy: #1a0b54;
+  --color-azure: #3d8bff;
+  --color-violet: #9b5cff;
+  --color-magenta: #e64fc4;
+  --color-amber: #ff9a3d;
+  --color-signal: #ff5a3c;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: #7b3dff;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #9b5cff;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+  .grad-text {
+    background: linear-gradient(90deg, #3d8bff 0%, #9b5cff 38%, #e64fc4 68%, #ff9a3d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.06em;
+  }
+  .grad-cta {
+    background: linear-gradient(90deg, #2e44ff, #7b3dff);
+  }
+  .grad-ring {
+    background: conic-gradient(from 200deg, #3d8bff, #9b5cff, #e64fc4, #ff9a3d, #3d8bff);
+  }
+  .grad-line {
+    background: linear-gradient(90deg, #3d8bff, #9b5cff, #e64fc4, #ff9a3d);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 7px 14px 7px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+  }
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, #3d8bff, #9b5cff, #e64fc4, #ff9a3d);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* Volumetric spotlight beams (hero, contact) */
+.beam {
+  position: absolute;
+  width: 38vw;
+  max-width: 620px;
+  height: 900px;
+  max-height: 110%;
+  top: -10%;
+  filter: blur(56px);
+  pointer-events: none;
+  opacity: 0.75;
+}
+.beam-l {
+  left: -8vw;
+  background: conic-gradient(from 128deg at 0% 0%, transparent 0deg, var(--beam-a) 14deg, var(--beam-b) 24deg, transparent 38deg);
+}
+.beam-r {
+  right: -8vw;
+  background: conic-gradient(from 194deg at 100% 0%, transparent 0deg, var(--beam-b) 14deg, var(--beam-a) 24deg, transparent 38deg);
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1 } 50% { opacity: 0.35 } }
+@keyframes marquee { to { transform: translateX(-50%); } }
