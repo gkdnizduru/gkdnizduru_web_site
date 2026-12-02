@@ -23,7 +23,7 @@ function initialLang(): Lang {
   } catch {
     /* storage unavailable */
   }
-  return 'en'
+  return 'tr'
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
