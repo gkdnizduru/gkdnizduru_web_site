@@ -131,7 +131,7 @@ export function Projects() {
         </Reveal>
 
         {/* Row 2: asymmetric pair */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <CardShell p={ugv}>
               <ProjectVisual kind="ugv" className="m-3 aspect-[16/9] !rounded-[20px]" />
@@ -152,14 +152,14 @@ export function Projects() {
                 <h3 className="mt-2 text-[clamp(24px,2.6vw,32px)] font-medium leading-tight">{t(radar.title)}</h3>
                 <p className="mt-3 text-[15.5px] leading-relaxed text-mute">{t(radar.summary)}</p>
               </div>
-              <ProjectVisual kind="radar" className="m-3 mt-auto aspect-square !rounded-[20px] lg:aspect-[5/4]" />
+              <ProjectVisual kind="radar" className="m-3 mt-auto aspect-[4/3] !rounded-[20px] sm:aspect-square lg:aspect-[5/4]" />
             </CardShell>
           </Reveal>
         </div>
 
         {/* Row 3: one split card + two compact */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-12">
+          <Reveal className="md:col-span-2 xl:col-span-6">
             <CardShell p={fire}>
               <div className="grid h-full sm:grid-cols-2">
                 <div className="flex flex-col p-6 sm:p-8">
@@ -175,7 +175,7 @@ export function Projects() {
             </CardShell>
           </Reveal>
           {[shop, blog].map((p, i) => (
-            <Reveal key={p.id} className="lg:col-span-3" delay={0.08 * (i + 1)}>
+            <Reveal key={p.id} className="xl:col-span-3" delay={0.08 * (i + 1)}>
               <CardShell p={p}>
                 <ProjectVisual kind={p.visual} className="m-3 aspect-[4/3] !rounded-[20px]" />
                 <div className="p-6 pt-2">

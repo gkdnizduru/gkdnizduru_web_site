@@ -59,7 +59,7 @@ export function Nav() {
   }, [open])
 
   const iconBtn =
-    'grid size-10 place-items-center rounded-xl text-navy transition hover:bg-[#f1eefb] focus-visible:outline-2 focus-visible:outline-violet'
+    'grid size-9 shrink-0 place-items-center rounded-xl text-navy min-[360px]:size-10 transition hover:bg-[#f1eefb] focus-visible:outline-2 focus-visible:outline-violet'
 
   return (
     <>
@@ -77,13 +77,13 @@ export function Nav() {
       >
         <nav
           aria-label="Primary"
-          className={`mx-auto flex h-[58px] max-w-[1120px] items-center gap-2 rounded-[18px] bg-white pl-4 pr-2 text-navy transition-shadow duration-500 ${
+          className={`mx-auto flex h-[56px] max-w-[1120px] items-center gap-1 rounded-[18px] bg-white pl-3 pr-1.5 sm:h-[58px] sm:gap-2 sm:pl-4 sm:pr-2 text-navy transition-shadow duration-500 ${
             scrolled ? 'shadow-[0_18px_50px_-20px_rgba(20,8,70,.45)] ring-1 ring-black/5' : 'shadow-[0_10px_40px_-24px_rgba(20,8,70,.4)]'
           }`}
         >
-          <a href="#top" className="mr-auto flex items-center gap-2.5 rounded-lg py-1 pr-2 text-[17px] font-medium" aria-label={u('home')}>
-            <Ring size={24} stroke={3.4} />
-            <span className="tracking-[-0.02em]">Gökdeniz Duru</span>
+          <a href="#top" className="mr-auto flex min-w-0 items-center gap-2 rounded-lg py-1 pr-1 text-[15px] font-medium min-[360px]:text-[16px] sm:gap-2.5 sm:pr-2 sm:text-[17px]" aria-label={u('home')}>
+            <Ring size={24} stroke={3.4} className="shrink-0" />
+            <span className="truncate whitespace-nowrap tracking-[-0.02em]">Gökdeniz Duru</span>
           </a>
 
           <ul className="hidden items-center gap-0.5 lg:flex">
@@ -107,10 +107,10 @@ export function Nav() {
             ))}
           </ul>
 
-          <div className="ml-1 flex items-center gap-1">
+          <div className="flex shrink-0 items-center gap-0.5 sm:ml-1 sm:gap-1">
             <button
               type="button"
-              className="mono flex h-10 items-center whitespace-nowrap rounded-xl px-2.5 text-[12.5px] font-medium text-navy transition hover:bg-[#f1eefb]"
+              className="mono flex h-10 items-center whitespace-nowrap rounded-xl px-1.5 text-[12px] min-[360px]:px-2.5 min-[360px]:text-[12.5px] font-medium text-navy transition hover:bg-[#f1eefb]"
               onClick={() => setLang(lang === 'en' ? 'tr' : 'en')}
               aria-label={u('langSwitch')}
               title={u('langSwitch')}
@@ -165,7 +165,7 @@ export function Nav() {
             role="dialog"
             aria-modal="true"
             aria-label={u('menu')}
-            className="fixed inset-0 z-[90] flex flex-col bg-[#0f0c1a] px-6 pb-10 pt-5 text-white lg:hidden"
+            className="fixed inset-0 z-[90] flex flex-col overflow-y-auto overscroll-contain bg-[#0f0c1a] px-6 pb-10 pt-5 text-white lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -207,7 +207,7 @@ export function Nav() {
                         }),
                       )
                     }}
-                    className="flex items-baseline gap-4 border-b border-white/10 py-4 text-[30px] font-medium tracking-[-0.03em]"
+                    className="flex items-baseline gap-4 border-b border-white/10 py-4 text-[30px] font-medium tracking-[-0.03em] [@media(max-height:500px)]:py-2.5 [@media(max-height:500px)]:text-[24px]"
                   >
                     <span className="mono text-[12px] text-white/40">0{i + 1}</span>
                     <span className={active === n.id ? 'grad-text' : ''}>{u(n.key)}</span>

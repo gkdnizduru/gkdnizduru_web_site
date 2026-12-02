@@ -44,7 +44,7 @@ export function Certificates() {
           </LayoutGroup>
         </Reveal>
 
-        <motion.ul layout={!reduce} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <motion.ul layout={!reduce} className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
           <AnimatePresence initial={false} mode="popLayout">
             {list.map((c) => (
               <motion.li
@@ -59,7 +59,7 @@ export function Certificates() {
                   type="button"
                   onClick={() => openCert(c.id, ids)}
                   data-cursor={u('cursorView')}
-                  className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-line bg-surface text-left transition hover:-translate-y-1 hover:border-line-2 hover:shadow-[var(--shadow)]"
+                  className="group flex h-full w-full flex-col overflow-hidden rounded-[16px] border sm:rounded-[22px] border-line bg-surface text-left transition hover:-translate-y-1 hover:border-line-2 hover:shadow-[var(--shadow)]"
                   aria-label={`${u('viewCertificate')}: ${t(c.title)}`}
                 >
                   <span className="relative block aspect-[4/3] overflow-hidden bg-surface-2">
@@ -68,17 +68,17 @@ export function Certificates() {
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className={`absolute inset-0 h-full w-full transition duration-700 group-hover:scale-[1.04] ${c.portrait ? 'object-contain p-3' : 'object-cover'}`}
+                      className={`absolute inset-0 h-full w-full transition duration-700 group-hover:scale-[1.04] ${c.portrait ? 'object-contain p-2 sm:p-3' : 'object-cover'}`}
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent opacity-0 transition group-hover:opacity-100" />
                     <span className="absolute bottom-3 right-3 grid size-9 place-items-center rounded-full bg-white text-navy opacity-0 shadow transition group-hover:opacity-100">
                       <Maximize2 size={15} />
                     </span>
                   </span>
-                  <span className="flex flex-1 flex-col p-4">
-                    <span className="mono text-[11px] text-violet">{t(c.date)}</span>
-                    <span className="mt-1.5 line-clamp-3 text-[15.5px] font-medium leading-snug">{t(c.title)}</span>
-                    <span className="mt-auto pt-2 text-[13px] text-soft">{t(c.issuer)}</span>
+                  <span className="flex flex-1 flex-col p-3 sm:p-4">
+                    <span className="mono text-[10.5px] text-violet sm:text-[11px]">{t(c.date)}</span>
+                    <span className="mt-1.5 line-clamp-3 text-[13.5px] font-medium leading-snug sm:text-[15.5px]">{t(c.title)}</span>
+                    <span className="mt-auto line-clamp-2 pt-2 text-[12px] text-soft sm:text-[13px]">{t(c.issuer)}</span>
                   </span>
                 </button>
               </motion.li>

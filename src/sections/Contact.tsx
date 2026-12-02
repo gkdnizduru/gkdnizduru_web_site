@@ -152,37 +152,39 @@ export function Contact() {
                 </a>
               </div>
             </div>
-            {channels.map((c) => {
-              const I = c.icon
-              const inner = (
-                <>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/[0.06]">
-                    <I size={18} />
-                  </span>
-                  <span className="min-w-0">
-                    <span lang={typeof c.k === 'string' && c.icon !== MapPin ? 'en' : undefined} className="mono block text-[11px] uppercase tracking-[0.14em] text-white/50">
-                      {typeof c.k === 'string' ? c.k : t(c.k)}
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              {channels.map((c) => {
+                const I = c.icon
+                const inner = (
+                  <>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/[0.06]">
+                      <I size={18} />
                     </span>
-                    <span className="block truncate text-[17px]">{c.v}</span>
-                  </span>
-                </>
-              )
-              return c.href ? (
-                <a
-                  key={c.v}
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 rounded-[22px] border border-white/10 bg-white/[0.04] p-4 transition hover:border-white/25 hover:bg-white/[0.07]"
-                >
-                  {inner}
-                </a>
-              ) : (
-                <div key={c.v} className="flex items-center gap-4 rounded-[22px] border border-white/10 bg-white/[0.04] p-4">
-                  {inner}
-                </div>
-              )
-            })}
+                    <span className="min-w-0">
+                      <span lang={typeof c.k === 'string' && c.icon !== MapPin ? 'en' : undefined} className="mono block text-[11px] uppercase tracking-[0.14em] text-white/50">
+                        {typeof c.k === 'string' ? c.k : t(c.k)}
+                      </span>
+                      <span className="block truncate text-[17px]">{c.v}</span>
+                    </span>
+                  </>
+                )
+                return c.href ? (
+                  <a
+                    key={c.v}
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 rounded-[22px] border border-white/10 bg-white/[0.04] p-4 transition hover:border-white/25 hover:bg-white/[0.07]"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <div key={c.v} className="flex items-center gap-4 rounded-[22px] border border-white/10 bg-white/[0.04] p-4">
+                    {inner}
+                  </div>
+                )
+              })}
+            </div>
           </Reveal>
 
           <Reveal delay={0.08}>

@@ -132,14 +132,14 @@ export function ProjectModal() {
           </div>
 
           <nav className="flex border-t border-line" aria-label={u('workEyebrow')}>
-            <button type="button" onClick={() => openProject(prev.id)} className="flex flex-1 items-center gap-3 p-5 text-left transition hover:bg-surface sm:p-7">
+            <button type="button" onClick={() => openProject(prev.id)} className="flex min-w-0 flex-1 basis-0 items-center gap-3 p-4 text-left transition hover:bg-surface sm:p-7">
               <ArrowLeft size={18} className="shrink-0 text-violet" />
               <span className="min-w-0">
                 <span className="mono block text-[11px] text-soft">{u('previous')}</span>
                 <span className="block truncate text-[15px]">{t(prev.title)}</span>
               </span>
             </button>
-            <button type="button" onClick={() => openProject(next.id)} className="flex flex-1 items-center justify-end gap-3 border-l border-line p-5 text-right transition hover:bg-surface sm:p-7">
+            <button type="button" onClick={() => openProject(next.id)} className="flex min-w-0 flex-1 basis-0 items-center justify-end gap-3 border-l border-line p-4 text-right transition hover:bg-surface sm:p-7">
               <span className="min-w-0">
                 <span className="mono block text-[11px] text-soft">{u('next')}</span>
                 <span className="block truncate text-[15px]">{t(next.title)}</span>

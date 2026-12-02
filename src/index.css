@@ -72,6 +72,17 @@
 }
 
 @layer base {
+  /* Grid and flex children may shrink below their content's intrinsic width
+     (long URLs, nowrap labels) instead of pushing the page wider on phones. */
+  .grid > * {
+    min-width: 0;
+  }
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 96px;

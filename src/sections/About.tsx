@@ -53,11 +53,11 @@ function Lens() {
 export function About() {
   const { t, u } = useLang()
   return (
-    <section id="about" className="relative bg-bg-2 py-[clamp(72px,10vw,140px)]" aria-labelledby="about-title">
+    <section id="about" className="relative overflow-x-clip bg-bg-2 py-[clamp(72px,10vw,140px)]" aria-labelledby="about-title">
       <div className="wrap">
         <SectionHeading id="about-title" title={u('aboutEyebrow')} sub={t(about.lead)} />
 
-        <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,420px)_1fr] lg:gap-8">
+        <div className="mt-16 grid items-start gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-[1fr_minmax(0,420px)_1fr] lg:items-center lg:gap-8">
           <div className="order-2 lg:order-1">
             <h3 className="mono mb-4 flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] text-soft">
               <GraduationCap size={14} /> {u('aboutBackground')}
@@ -72,7 +72,7 @@ export function About() {
             </ul>
           </div>
 
-          <Reveal className="order-1 lg:order-2">
+          <Reveal className="order-1 md:col-span-2 lg:order-2 lg:col-span-1">
             <Lens />
           </Reveal>
 
